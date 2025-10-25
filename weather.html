@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Place Information Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #eef6f9;
+      margin: 0;
+      padding: 30px;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    .button-container {
+      margin-top: 20px;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      margin: 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .info-box {
+      margin-top: 30px;
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      display: none; /* hidden by default */
+      width: 80%;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .temp {
+      font-weight: bold;
+      color: #e67e22;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body style="background-color:#e67e22;">
+
+  <h1>Click a place to view its information</h1>
+
+  <div class="button-container">
+    <button onclick="showInfo('chennai')">Chennai</button>
+    <button onclick="showInfo('madurai')">Madurai</button>
+    <button onclick="showInfo('coimbatore')">Coimbatore</button>
+  </div>
+
+  <div id="info" class="info-box"></div>
+
+  <script>
+    function showInfo(place) {
+      const infoBox = document.getElementById("info");
+      let infoText = "";
+
+      // Info for each city
+      switch(place) {
+        case "chennai":
+          infoText = `
+            <h2>Chennai</h2>
+            <p>Capital city of Tamil Nadu, located on the Coromandel Coast. Known for Marina Beach, technology parks, and rich culture.</p>
+            <p class="temp">Temperature: 32°C</p>
+          `;
+          break;
+
+        case "madurai":
+          infoText = `
+            <h2>Madurai</h2>
+            <p>One of the oldest cities in India, famous for Meenakshi Amman Temple and ancient Tamil culture.</p>
+            <p class="temp">Temperature: 30°C</p>
+          `;
+          break;
+
+        case "coimbatore":
+          infoText = `
+            <h2>Coimbatore</h2>
+            <p>Known as the Manchester of South India. A major hub for education, textiles, and manufacturing.</p>
+            <p class="temp">Temperature: 28°C</p>
+          `;
+          break;
+
+        default:
+          infoText = `<p>No information available.</p>`;
+      }
+
+      infoBox.innerHTML = infoText;
+      infoBox.style.display = "block"; // show info box
+    }
+  </script>
+
+</body>
+</html>
